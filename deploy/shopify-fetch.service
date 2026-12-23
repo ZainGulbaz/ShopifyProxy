@@ -1,0 +1,25 @@
+[Unit]
+Description=Private Shopify TLS fetch service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=shopify-fetch
+Group=shopify-fetch
+WorkingDirectory=/opt/shopify-fetch
+EnvironmentFile=/etc/shopify-fetch/service.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/shopify-fetch/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8787 --workers 1 --limit-concurrency 8 --backlog 16 --timeout-keep-alive 5 --no-access-log --log-level info --log-config /opt/shopify-fetch/logging.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/shopify-fetch
+
+[Install]
+WantedBy=multi-user.target

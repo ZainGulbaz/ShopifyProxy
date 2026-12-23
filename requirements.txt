@@ -1,0 +1,4 @@
+curl_cffi==0.13.0
+fastapi==0.115.14
+graphql-core==3.2.7
+uvicorn==0.34.3
